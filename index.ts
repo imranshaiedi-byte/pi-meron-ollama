@@ -22,7 +22,7 @@ import type { OllamaCloudProvider } from "./types.js";
 
 const PROVIDER_ID = "ollama-cloud";
 const MODELS_DEV_URL = "https://models.dev/api.json";
-const CACHE_DIR = join(homedir(), ".pi", "agent", "cache", "pi-ollama-cloud");
+const CACHE_DIR = join(homedir(), ".pi", "agent", "cache", "pi-meron-ollama");
 const CACHE_FILE = join(CACHE_DIR, "provider.json");
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // refresh from models.dev at most daily
 const FETCH_TIMEOUT_MS = 12_000;

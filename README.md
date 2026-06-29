@@ -36,7 +36,7 @@ Note: pi's `xhigh` level is opt-in (only shown when explicitly mapped), so it ap
 
 ## Caching & refresh
 
-- The ollama-cloud provider data is cached at `~/.pi/agent/cache/pi-ollama-cloud/provider.json`.
+- The ollama-cloud provider data is cached at `~/.pi/agent/cache/pi-meron-ollama/provider.json`.
 - On startup, the cache is used when fresh (< 24h); otherwise models.dev is fetched (12s timeout) and the cache is updated. If the fetch fails, a stale cache is used.
 - Run `/ollama-cloud-refresh` to re-fetch from models.dev and re-register immediately.
 - `/reload` re-runs the extension factory, so it also picks up fresh data when the cache is stale.
