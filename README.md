@@ -1,6 +1,6 @@
-# pi-ollama-cloud
+# pi-meron-ollama
 
-A [pi](https://pi.dev) extension that registers the **Ollama Cloud** provider, with its model list sourced live from [models.dev](https://models.dev/api.json) (the `ollama-cloud` entry).
+A [pi](https://pi.dev) extension (the `pi-meron-ollama` package) that registers the **Ollama Cloud** provider, with its model list sourced live from [models.dev](https://models.dev/api.json) (the `ollama-cloud` entry).
 
 The extension fetches `https://models.dev/api.json`, extracts the `ollama-cloud` provider, and maps each model into a pi provider registration. It does **not** hardcode a model list — it follows models.dev.
 
@@ -41,24 +41,40 @@ Note: pi's `xhigh` level is opt-in (only shown when explicitly mapped), so it ap
 - Run `/ollama-cloud-refresh` to re-fetch from models.dev and re-register immediately.
 - `/reload` re-runs the extension factory, so it also picks up fresh data when the cache is stale.
 
-## Install (local development)
+## Install
 
-Add the local path to `~/.pi/agent/settings.json` under `packages` (paths are loaded without copying, so edits are picked up by `/reload`):
+### From git (recommended)
+
+```bash
+pi install git:github.com/imranshaiedi-byte/pi-meron-ollama@v0.1.0
+```
+
+or add it directly to `~/.pi/agent/settings.json`:
 
 ```json
 {
   "packages": [
-    "/Users/imran_syafi/projects/pi-ollama-cloud"
+    "git:github.com/imranshaiedi-byte/pi-meron-ollama@v0.1.0"
   ]
 }
 ```
 
 If you are replacing a previous `ollama-cloud` package, remove that entry first so two extensions don't both register the provider.
 
+To move to a newer release, bump the pinned ref (e.g. `@v0.2.0`) or run `pi install git:github.com/imranshaiedi-byte/pi-meron-ollama@v0.2.0`.
+
+### Local development
+
+Add the local path to `packages` (paths are loaded without copying, so edits are picked up by `/reload`):
+
+```json
+{ "packages": ["/Users/imran_syafi/projects/pi-meron-ollama"] }
+```
+
 Optional type checking (not required at runtime — pi resolves the pi core packages for extensions):
 
 ```bash
-cd /Users/imran_syafi/projects/pi-ollama-cloud
+cd /Users/imran_syafi/projects/pi-meron-ollama
 npm install
 npm run typecheck
 ```

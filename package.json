@@ -1,7 +1,7 @@
 {
-  "name": "pi-ollama-cloud",
+  "name": "pi-meron-ollama",
   "version": "0.1.0",
-  "description": "Pi extension that registers the Ollama Cloud provider, with models sourced live from models.dev.",
+  "description": "pi-meron: Ollama Cloud provider extension for pi, with models sourced live from models.dev.",
   "keywords": ["pi-package"],
   "type": "module",
   "main": "index.ts",
@@ -15,7 +15,6 @@
     "@earendil-works/pi-coding-agent": "*"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "*",
     "@types/node": "^22.0.0",
     "typescript": "^5.6.0"
   }
